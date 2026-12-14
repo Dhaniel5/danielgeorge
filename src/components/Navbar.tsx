@@ -1,21 +1,15 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
-const homeLinks = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Vision", href: "#vision" },
-  { label: "Contact", href: "#contact" },
+const sectionLinks = [
+  { label: "About", href: "/#about" },
+  { label: "Ventures", href: "/#projects" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Credentials", href: "/#credentials" },
+  { label: "Contact", href: "/#contact" },
 ];
-
-const projectPages = [
-  { label: "SphereLearn", to: "/spherelearn" },
-  { label: "Edvanta", to: "/edvanta" },
-];
-
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -25,117 +19,66 @@ const Navbar = () => {
   const isBlog = location.pathname.startsWith("/blog");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => setOpen(false), [location.pathname]);
+
+  const linkStyle = (active = false) =>
+    `text-sm font-medium transition-colors ${active ? "text-primary" : "text-muted-foreground hover:text-foreground"}`;
+
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "glass-card border-b border-border/50" : ""}`}>
-      <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="font-heading font-bold text-lg gradient-text">
-          DGA
+    <nav className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-200 ${scrolled ? "border-border/80 bg-background/90 backdrop-blur-xl" : "border-transparent bg-background/55 backdrop-blur-md"}`}>
+      <div className="container mx-auto flex h-[72px] items-center justify-between px-6">
+        <Link to="/" aria-label="Daniel George Agbo — home" className="group flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-md border border-primary/35 font-heading text-xs font-bold tracking-tight text-primary">DGA</span>
+          <span className="hidden font-heading text-sm font-semibold text-foreground sm:block">Daniel George Agbo</span>
         </Link>
 
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-6">
-          {!isBlog && homeLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors font-heading"
-            >
-              {link.label}
-            </a>
+        <div className="hidden items-center gap-6 md:flex">
+          {sectionLinks.map((link) => (
+            <Link key={link.label} to={link.href} className={linkStyle()}>{link.label}</Link>
           ))}
-          {projectPages.map((p) => (
-            <Link
-              key={p.to}
-              to={p.to}
-              className={`text-sm font-heading transition-colors ${location.pathname === p.to ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              {p.label}
-            </Link>
-          ))}
-          <Link
-            to="/blog"
-            className={`text-sm font-heading transition-colors ${isBlog ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
-          >
-            Blog
-          </Link>
-
+          <Link to="/edvanta" className={linkStyle(location.pathname === "/edvanta")}>Edvanta</Link>
+          <Link to="/blog" className={linkStyle(isBlog)}>Blog</Link>
           {user && (
             <>
-              <Link
-                to="/blog/admin"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors font-heading"
-              >
-                Admin
-              </Link>
-              <button
-                onClick={() => signOut()}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors font-heading"
-              >
-                Sign Out
-              </button>
+              <Link to="/blog/admin" className={linkStyle(location.pathname.startsWith("/blog/admin"))}>Admin</Link>
+              <button onClick={() => signOut()} className={linkStyle()}>Sign Out</button>
             </>
           )}
         </div>
 
-        {/* Mobile toggle */}
-        <button onClick={() => setOpen(!open)} className="md:hidden text-foreground">
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground md:hidden"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="md:hidden glass-card border-t border-border/50 px-6 py-4 space-y-3">
-          {!isBlog && homeLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="block text-sm text-muted-foreground hover:text-foreground transition-colors font-heading"
-            >
-              {link.label}
-            </a>
-          ))}
-          {projectPages.map((p) => (
-            <Link
-              key={p.to}
-              to={p.to}
-              onClick={() => setOpen(false)}
-              className={`block text-sm font-heading transition-colors ${location.pathname === p.to ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              {p.label}
-            </Link>
-          ))}
-          <Link
-            to="/blog"
-            onClick={() => setOpen(false)}
-            className={`block text-sm font-heading transition-colors ${isBlog ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
-          >
-            Blog
-          </Link>
-
-          {user && (
-            <>
-              <Link
-                to="/blog/admin"
-                onClick={() => setOpen(false)}
-                className="block text-sm text-muted-foreground hover:text-foreground transition-colors font-heading"
-              >
-                Admin
-              </Link>
-              <button
-                onClick={() => { signOut(); setOpen(false); }}
-                className="block text-sm text-muted-foreground hover:text-foreground transition-colors font-heading w-full text-left"
-              >
-                Sign Out
-              </button>
-            </>
-          )}
+        <div id="mobile-navigation" className="border-t border-border bg-background px-6 py-4 md:hidden">
+          <div className="container mx-auto flex flex-col gap-1">
+            {sectionLinks.map((link) => (
+              <Link key={link.label} to={link.href} className="rounded-md px-2 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">{link.label}</Link>
+            ))}
+            <Link to="/edvanta" className="rounded-md px-2 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Edvanta</Link>
+            <Link to="/blog" className="rounded-md px-2 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Blog</Link>
+            {user && (
+              <>
+                <Link to="/blog/admin" className="rounded-md px-2 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Admin</Link>
+                <button onClick={() => { signOut(); setOpen(false); }} className="rounded-md px-2 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Sign Out</button>
+              </>
+            )}
+          </div>
         </div>
       )}
     </nav>

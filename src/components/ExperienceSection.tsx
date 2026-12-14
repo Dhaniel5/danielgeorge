@@ -1,97 +1,65 @@
 import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
 
 const experiences = [
   {
-    title: "Founder",
-    company: "Sphere Of Web3",
-    description: "Building decentralized applications that solve real-world problems using blockchain and AI.",
+    role: "Founder & CEO",
+    organization: "Sphere Of Web3",
+    description: "Building an initiative focused on practical technology, digital empowerment and inclusion.",
+    area: "Technology entrepreneurship",
   },
   {
-    title: "Community Manager",
-    company: null,
-    description: "Managed and supported online communities, facilitated engagement, and helped grow Web3 ecosystems.",
+    role: "Director of Monitoring, Evaluation & Learning",
+    organization: "Abuja Like Minds Connect",
+    description: "Leading monitoring, evaluation and learning within the organisation.",
+    area: "Organisational leadership",
   },
   {
-    title: "Ambassador",
-    company: "Kappa",
+    role: "Community Manager",
+    organization: null,
+    description: "Managed and supported online communities, facilitated engagement and helped grow Web3 ecosystems.",
+    area: "Community building",
+  },
+  {
+    role: "Ambassador",
+    organization: "Kappa",
     description: "Represented the Kappa ecosystem by promoting its initiatives and engaging the community.",
+    area: "Web3 ecosystem participation",
   },
   {
-    title: "Administrative Officer",
-    company: null,
-    description: "Provided administrative coordination, documentation, and operational support within an organizational environment.",
+    role: "Administrative Officer",
+    organization: null,
+    description: "Provided administrative coordination, documentation and operational support within an organisational environment.",
+    area: "Operations",
   },
   {
-    title: "Special Education Needs Teacher",
-    company: "4 Years",
+    role: "Special Education Needs Teacher",
+    organization: "4 years",
     description: "Worked with individuals with additional needs, promoting inclusive education and empowerment.",
+    area: "Education & inclusion",
   },
 ];
 
-const ExperienceSection = () => {
-  return (
-    <section id="experience" className="py-24 relative">
-      <div className="absolute top-1/2 left-0 w-[350px] h-[350px] rounded-full blur-[120px] bg-primary/5" />
-      <div className="container mx-auto px-6 max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold mb-2">
-            <span className="gradient-text">Professional Experience</span>
-          </h2>
-          <div className="w-16 h-1 rounded-full mb-12" style={{ background: "var(--gradient-primary)" }} />
-        </motion.div>
+const ExperienceSection = () => (
+  <section id="experience" className="scroll-mt-24 py-24 md:py-32">
+    <div className="container mx-auto max-w-6xl px-6">
+      <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }} className="mb-12 max-w-2xl">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Experience &amp; leadership</p>
+        <h2 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">A perspective shaped by people and products.</h2>
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">Technology entrepreneurship, product development, Web3 participation, education, community building and organisational leadership.</p>
+      </motion.div>
 
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-5 top-0 bottom-0 w-px bg-border hidden md:block" />
-
-          <div className="space-y-6">
-            {experiences.map((exp, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.12 }}
-                className="md:pl-16 relative"
-              >
-                {/* Timeline dot */}
-                <div
-                  className="absolute left-3.5 top-5 w-3 h-3 rounded-full border-2 border-primary hidden md:block"
-                  style={{ background: "var(--gradient-primary)" }}
-                />
-
-                <div className="glass-card rounded-xl p-6 flex items-start gap-4 hover:border-primary/30 transition-all duration-300">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-                    style={{ background: "var(--gradient-primary)" }}
-                  >
-                    <Briefcase className="w-5 h-5 text-primary-foreground" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-semibold text-foreground text-base">
-                      {exp.title}
-                      {exp.company && (
-                        <span className="text-primary"> — {exp.company}</span>
-                      )}
-                    </h3>
-                    <p className="text-muted-foreground text-sm mt-1 leading-relaxed">
-                      {exp.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {experiences.map((item, index) => (
+          <motion.article key={`${item.role}-${item.organization ?? "role"}`} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.35, delay: index * 0.04 }} className="rounded-lg border border-border bg-card/55 p-6 transition-colors hover:border-primary/35">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">{item.area}</p>
+            <h3 className="mt-4 font-heading text-lg font-semibold leading-snug text-foreground">{item.role}</h3>
+            {item.organization && <p className="mt-1 text-sm text-muted-foreground">{item.organization}</p>}
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">{item.description}</p>
+          </motion.article>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default ExperienceSection;
