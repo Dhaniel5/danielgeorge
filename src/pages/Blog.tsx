@@ -54,18 +54,19 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="pt-24 pb-16">
-        <div className="container mx-auto px-6 max-w-4xl">
+      <div className="pt-28 pb-20">
+        <div className="container mx-auto max-w-4xl px-6">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-12 text-center"
+            className="mb-12 border-b border-border pb-10"
           >
-            <h1 className="font-heading text-4xl md:text-5xl font-bold gradient-text mb-4">Blog</h1>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-              Thoughts on Web3, blockchain, AI, and building a better world.
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Notes &amp; perspectives</p>
+            <h1 className="font-heading mb-4 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Blog</h1>
+            <p className="max-w-xl text-muted-foreground">
+              Ideas on technology, entrepreneurship, inclusion and building useful things.
             </p>
           </motion.div>
 
@@ -73,7 +74,7 @@ const Blog = () => {
           {loading ? (
             <div className="space-y-6">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="glass-card rounded-xl p-6 animate-pulse">
+                <div key={i} className="rounded-lg border border-border bg-card/55 p-6 animate-pulse">
                   <div className="h-6 bg-muted rounded w-3/4 mb-3" />
                   <div className="h-4 bg-muted rounded w-full mb-2" />
                   <div className="h-4 bg-muted rounded w-2/3" />
@@ -96,7 +97,7 @@ const Blog = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="glass-card rounded-xl overflow-hidden group hover:glow-purple transition-all duration-300"
+                  className="group overflow-hidden rounded-lg border border-border bg-card/55 transition-colors duration-200 hover:border-primary/45"
                 >
                   {post.cover_image && (
                     <img

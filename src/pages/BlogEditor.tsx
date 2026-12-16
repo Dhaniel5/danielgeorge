@@ -149,7 +149,7 @@ const BlogEditor = () => {
           </motion.div>
 
           {preview ? (
-            <motion.div key="preview" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass-card rounded-xl p-8">
+            <motion.div key="preview" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-lg border border-border bg-card/55 p-8">
               <h1 className="font-heading text-3xl font-bold mb-4">{form.title || 'Untitled'}</h1>
               {form.excerpt && <p className="text-muted-foreground mb-6 italic">{form.excerpt}</p>}
               {form.content.split('\n').map((p, i) =>
@@ -159,7 +159,7 @@ const BlogEditor = () => {
           ) : (
             <motion.div key="editor" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
               {/* Title */}
-              <div className="glass-card rounded-xl p-6 space-y-4">
+              <div className="space-y-4 rounded-lg border border-border bg-card/55 p-6">
                 <div>
                   <label className="block text-xs font-heading text-muted-foreground mb-1.5 uppercase tracking-wide">Title *</label>
                   <input
@@ -234,7 +234,7 @@ const BlogEditor = () => {
               </div>
 
               {/* Content */}
-              <div className="glass-card rounded-xl p-6">
+              <div className="rounded-lg border border-border bg-card/55 p-6">
                 <label className="block text-xs font-heading text-muted-foreground mb-1.5 uppercase tracking-wide">Content *</label>
                 <textarea
                   value={form.content}

@@ -43,8 +43,8 @@ const BlogAuth = () => {
               <ArrowLeft className="w-4 h-4" /> Back to Blog
             </Link>
 
-            <div className="glass-card rounded-2xl p-8">
-              <h1 className="font-heading text-2xl font-bold gradient-text mb-2 text-center">
+            <div className="rounded-lg border border-border bg-card/55 p-8">
+              <h1 className="font-heading mb-2 text-center text-2xl font-semibold text-foreground">
                 Admin Sign In
               </h1>
               <p className="text-muted-foreground text-sm text-center mb-8 font-body">

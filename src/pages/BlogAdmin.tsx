@@ -67,7 +67,7 @@ const BlogAdmin = () => {
             className="flex items-center justify-between mb-10 flex-wrap gap-4"
           >
             <div>
-              <h1 className="font-heading text-3xl md:text-4xl font-bold gradient-text mb-2">
+              <h1 className="font-heading mb-2 text-3xl font-semibold text-foreground md:text-4xl">
                 Blog Admin
               </h1>
               <p className="text-muted-foreground text-sm font-body">
@@ -76,7 +76,7 @@ const BlogAdmin = () => {
             </div>
             <Link
               to="/blog/new"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-heading font-medium text-sm hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-heading text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
               <PenSquare className="w-4 h-4" />
               New Post
@@ -86,14 +86,14 @@ const BlogAdmin = () => {
           {loading ? (
             <div className="space-y-4">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="glass-card rounded-xl p-5 animate-pulse">
+                <div key={i} className="rounded-lg border border-border bg-card/55 p-5 animate-pulse">
                   <div className="h-5 bg-muted rounded w-1/2 mb-2" />
                   <div className="h-3 bg-muted rounded w-1/3" />
                 </div>
               ))}
             </div>
           ) : posts.length === 0 ? (
-            <div className="glass-card rounded-xl p-12 text-center">
+            <div className="rounded-lg border border-border bg-card/55 p-12 text-center">
               <p className="text-muted-foreground mb-4 font-body">No posts yet.</p>
               <Link
                 to="/blog/new"
@@ -110,7 +110,7 @@ const BlogAdmin = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="glass-card rounded-xl p-5 flex items-center justify-between gap-4 flex-wrap"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card/55 p-5"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">

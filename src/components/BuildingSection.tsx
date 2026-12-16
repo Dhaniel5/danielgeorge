@@ -1,60 +1,18 @@
 import { motion } from "framer-motion";
-import { Rocket } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const initiatives = [
-  {
-    name: "REKOD.AI",
-    description: "AI-powered voice recording and transcription system.",
-  },
-  {
-    name: "EthosLayer",
-    description: "Ethical analysis platform for crypto and Web3 projects.",
-  },
-  {
-    name: "Sphere Of Web3",
-    description: "A company focused on building decentralized applications that address real-world issues.",
-  },
-];
-
-const BuildingSection = () => {
-  return (
-    <section id="building" className="py-24 relative">
-      <div className="container mx-auto px-6 max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold mb-2">
-            <span className="gradient-text">What I'm Building</span>
-          </h2>
-          <div className="w-16 h-1 rounded-full mb-12" style={{ background: "var(--gradient-primary)" }} />
-        </motion.div>
-
-        <div className="space-y-4">
-          {initiatives.map((item, i) => (
-            <motion.div
-              key={item.name}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="glass-card rounded-xl p-6 flex items-start gap-4 hover:border-primary/30 transition-all duration-300"
-            >
-              <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style={{ background: "var(--gradient-primary)" }}>
-                <Rocket className="w-4 h-4 text-primary-foreground" />
-              </div>
-              <div>
-                <h3 className="font-heading font-semibold text-foreground mb-1">{item.name}</h3>
-                <p className="text-muted-foreground text-sm">{item.description}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+const BuildingSection = () => (
+  <section className="border-y border-border/60 bg-card/35 py-16">
+    <div className="container mx-auto flex max-w-6xl flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between">
+      <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Product focus</p>
+        <h2 className="font-heading text-2xl font-semibold text-foreground">From ideas to useful experiences.</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">My work explores tools for financial access, trustworthy digital systems, inclusive education and protection.</p>
+      </motion.div>
+      <Link to="/edvanta" className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-primary transition-all hover:gap-3">Explore Edvanta <ArrowUpRight className="h-4 w-4" /></Link>
+    </div>
+  </section>
+);
 
 export default BuildingSection;

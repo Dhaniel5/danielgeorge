@@ -1,27 +1,25 @@
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const VisionSection = () => {
   return (
-    <section id="vision" className="py-24 relative">
-      <div className="absolute inset-0 opacity-50" style={{ background: "var(--gradient-glow)" }} />
-      <div className="container mx-auto px-6 max-w-3xl relative z-10">
+    <section id="vision" className="border-y border-border/60 py-24 md:py-28">
+      <div className="container relative z-10 mx-auto max-w-4xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center"
+          className="rounded-lg border border-border bg-card/55 p-8 text-left md:p-12"
         >
-          <Sparkles className="w-8 h-8 text-primary mx-auto mb-4" />
-          <h2 className="font-heading text-3xl md:text-4xl font-bold mb-8">
-            <span className="gradient-text">My Vision</span>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Guiding principle</p>
+          <h2 className="font-heading mb-6 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+            My vision
           </h2>
-          <div className="glass-card rounded-2xl p-8 md:p-12">
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed italic">
-              "The future of technology must be ethical, transparent, and inclusive. My goal is to build digital systems that empower people, promote trust, and create global opportunities through AI and blockchain."
-            </p>
-          </div>
+          <p className="max-w-3xl text-lg leading-8 text-muted-foreground md:text-xl">
+            The future of technology must be ethical, transparent and inclusive. My goal is to build digital systems that empower people, promote trust and create global opportunities through technology.
+          </p>
+          <a href="#contact" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary">Start a conversation <ArrowUpRight className="h-4 w-4" /></a>
         </motion.div>
       </div>
     </section>
