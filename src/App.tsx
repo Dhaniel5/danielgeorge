@@ -11,7 +11,6 @@ import BlogPost from "./pages/BlogPost";
 import BlogEditor from "./pages/BlogEditor";
 import BlogAuth from "./pages/BlogAuth";
 import BlogAdmin from "./pages/BlogAdmin";
-import SphereLearn from "./pages/SphereLearn";
 import Edvanta from "./pages/Edvanta";
 import NotFound from "./pages/NotFound";
 
@@ -32,7 +31,6 @@ const App = () => (
             <Route path="/blog/new" element={<RequireAuth><BlogEditor /></RequireAuth>} />
             <Route path="/blog/edit/:id" element={<RequireAuth><BlogEditor /></RequireAuth>} />
             <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/spherelearn" element={<SphereLearn />} />
             <Route path="/edvanta" element={<Edvanta />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

@@ -171,11 +171,11 @@ const BlogPostPage = () => {
                 {/* Like */}
                 <button
                   onClick={handleLike}
-                  className={`flex items-center gap-1.5 text-sm font-heading px-3 py-1.5 rounded-lg border transition-all ${
-                    liked ? 'bg-red-500/10 border-red-500/30 text-red-400' : 'border-border text-muted-foreground hover:border-red-500/30 hover:text-red-400'
+                  className={`flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-heading transition-all ${
+                    liked ? 'border-primary/40 bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/35 hover:text-primary'
                   }`}
                 >
-                  <Heart className={`w-4 h-4 ${liked ? 'fill-red-400' : ''}`} />
+                  <Heart className={`h-4 w-4 ${liked ? 'fill-current' : ''}`} />
                   {likeCount}
                 </button>
 
@@ -189,7 +189,7 @@ const BlogPostPage = () => {
                     Share
                   </button>
                   {shareOpen && (
-                    <div className="absolute right-0 top-10 glass-card rounded-xl p-3 space-y-2 w-48 z-10 shadow-xl">
+                    <div className="absolute right-0 top-10 z-10 w-48 space-y-2 rounded-lg border border-border bg-card p-3 shadow-xl">
                       <a href={twitterUrl} target="_blank" rel="noopener noreferrer"
                         className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors px-2 py-1.5 rounded-lg hover:bg-muted font-heading"
                         onClick={() => setShareOpen(false)}
@@ -253,11 +253,11 @@ const BlogPostPage = () => {
           >
             <button
               onClick={handleLike}
-              className={`flex items-center gap-2 text-base font-heading px-6 py-3 rounded-xl border transition-all ${
-                liked ? 'bg-red-500/10 border-red-500/30 text-red-400' : 'border-border text-muted-foreground hover:border-red-500/30 hover:text-red-400'
+              className={`flex items-center gap-2 rounded-md border px-6 py-3 text-base font-heading transition-all ${
+                liked ? 'border-primary/40 bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/35 hover:text-primary'
               }`}
             >
-              <Heart className={`w-5 h-5 ${liked ? 'fill-red-400' : ''}`} />
+              <Heart className={`h-5 w-5 ${liked ? 'fill-current' : ''}`} />
               {liked ? 'Liked!' : 'Like this post'} · {likeCount}
             </button>
           </motion.div>
@@ -274,7 +274,7 @@ const BlogPostPage = () => {
             </h2>
 
             {/* Comment form */}
-            <form onSubmit={handleComment} className="glass-card rounded-xl p-6 mb-8 space-y-4">
+            <form onSubmit={handleComment} className="mb-8 space-y-4 rounded-lg border border-border bg-card/55 p-6">
               <h3 className="font-heading font-semibold text-sm text-muted-foreground uppercase tracking-wide">Leave a comment</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -331,7 +331,7 @@ const BlogPostPage = () => {
                     key={comment.id}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="glass-card rounded-xl p-5"
+                    className="rounded-lg border border-border bg-card/55 p-5"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="font-heading font-semibold text-sm text-foreground">{comment.author_name}</span>
