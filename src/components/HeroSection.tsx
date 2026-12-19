@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, Linkedin, Mail, MapPin } from "lucide-react";
 import danielPhoto from "@/assets/daniel-photo.jpg";
 
 const HeroSection = () => (
-  <section id="hero" className="relative flex min-h-[760px] items-center overflow-hidden border-b border-border/60 pt-24 lg:min-h-screen">
+  <section id="hero" className="relative flex min-h-[760px] items-center overflow-hidden border-b border-border/60 pt-24 lg:min-h-[900px]">
     <div className="pointer-events-none absolute -right-40 top-20 h-[480px] w-[480px] rounded-full bg-primary/[0.07] blur-[120px]" />
     <div className="container relative z-10 mx-auto grid items-center gap-14 px-6 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:py-28">
       <motion.div
