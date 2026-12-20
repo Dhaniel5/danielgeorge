@@ -10,7 +10,7 @@ import type { Tables } from '@/integrations/supabase/types';
 import { useAuth } from '@/contexts/AuthContext';
 
 type BlogPostType = Tables<'blog_posts'>;
-type BlogComment = Tables<'blog_comments'>;
+type BlogComment = Pick<Tables<'blog_comments'>, 'id' | 'post_id' | 'author_name' | 'content' | 'created_at'>;
 import { useToast } from '@/hooks/use-toast';
 import Navbar from '@/components/Navbar';
 
@@ -47,7 +47,7 @@ const BlogPostPage = () => {
     setPost(postData);
 
     const [commentsRes, likesRes] = await Promise.all([
-      supabase.from('blog_comments').select('*').eq('post_id', postData.id).order('created_at', { ascending: false }),
+      supabase.from('blog_comments').select('id, post_id, author_name, content, created_at').eq('post_id', postData.id).order('created_at', { ascending: false }),
       supabase.from('blog_likes').select('id, user_id').eq('post_id', postData.id),
     ]);
 
